@@ -1,0 +1,9 @@
+for f in *.ipynb; do
+  pandoc "$f" -o "${f%.ipynb}.pdf" --pdf-engine=xelatex -V geometry:margin=0.5in -H <(cat <<'EOF'
+\usepackage{xcolor}
+\usepackage{pagecolor}
+\pagecolor{black}
+\color{white}
+EOF
+)
+done
